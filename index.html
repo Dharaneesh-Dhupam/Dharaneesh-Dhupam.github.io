@@ -91,54 +91,6 @@
       }
     }
 
-    :root {
-      --in-oklch: ;
-    }
-
-    @supports (background: linear-gradient(in oklch, white, black)) {
-      :root {
-        --in-oklch: in oklch;
-      }
-    }
-
-    .niruddha-link {
-      background-image: linear-gradient(90deg var(--in-oklch), #0369a1, #6d28d9, #be185d, #b45309, #0369a1);
-      background-size: 200% 100%;
-      background-position: 0% 50%;
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      animation: niruddha-rainbow 4s linear infinite;
-    }
-
-    .dark .niruddha-link {
-      background-image: linear-gradient(90deg var(--in-oklch), #38bdf8, #a78bfa, #f472b6, #fbbf24, #38bdf8);
-    }
-
-    @keyframes niruddha-rainbow {
-      from {
-        background-position: 0% 50%;
-      }
-      to {
-        background-position: 200% 50%;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .niruddha-link {
-        animation: none;
-      }
-    }
-
-    @media (forced-colors: active) {
-      .niruddha-link,
-      .dark .niruddha-link {
-        background-image: none;
-        color: LinkText;
-        animation: none;
-      }
-    }
-
     .project-gallery-stage {
       position: relative;
       overflow: hidden;
@@ -425,9 +377,9 @@
       <!-- Section Header & Direct Link -->
       <div class="flex items-center justify-between">
         <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">Niruddha</h2>
-        <a href="https://niruddha.ai" target="_blank" class="inline-flex items-center gap-1 text-xs font-medium hover:opacity-80 transition-opacity duration-150 group">
-          <span class="niruddha-link">niruddha.ai</span>
-          <span class="text-zinc-500 dark:text-zinc-400 group-hover:translate-x-0.5 group-hover:text-zinc-900 dark:group-hover:text-zinc-100 transition-transform duration-150">→</span>
+        <a href="https://niruddha.ai" target="_blank" class="inline-flex items-center gap-1 text-xs font-medium text-[#0077a8] dark:text-[#00adee] transition-colors group">
+          <span>niruddha.ai</span>
+          <span class="text-zinc-400 dark:text-zinc-500 group-hover:translate-x-0.5 group-hover:text-[#0077a8] dark:group-hover:text-[#00adee] transition-[transform,color] duration-150">→</span>
         </a>
       </div>
 
