@@ -78,6 +78,48 @@
       }
     }
 
+    .demo-video-wrap {
+      width: min(60rem, calc(100vw - 3rem));
+      position: relative;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    @media (max-width: 767px) {
+      .demo-video-wrap {
+        width: 100%;
+      }
+    }
+
+    :root {
+      --in-oklch: ;
+    }
+
+    @supports (background: linear-gradient(in oklch, white, black)) {
+      :root {
+        --in-oklch: in oklch;
+      }
+    }
+
+    .niruddha-link {
+      background-image: linear-gradient(90deg var(--in-oklch), #0369a1, #6d28d9, #be185d, #b45309);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .dark .niruddha-link {
+      background-image: linear-gradient(90deg var(--in-oklch), #38bdf8, #a78bfa, #f472b6, #fbbf24);
+    }
+
+    @media (forced-colors: active) {
+      .niruddha-link,
+      .dark .niruddha-link {
+        background-image: none;
+        color: LinkText;
+      }
+    }
+
     .project-gallery-stage {
       position: relative;
       overflow: hidden;
@@ -364,9 +406,9 @@
       <!-- Section Header & Direct Link -->
       <div class="flex items-center justify-between">
         <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">Niruddha</h2>
-        <a href="https://niruddha.ai" target="_blank" class="inline-flex items-center gap-1 text-xs font-medium text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100 transition-colors group">
-          <span>niruddha.ai</span>
-          <span class="text-zinc-400 dark:text-zinc-500 group-hover:translate-x-0.5 group-hover:text-zinc-900 dark:group-hover:text-zinc-100 transition-transform duration-150">→</span>
+        <a href="https://niruddha.ai" target="_blank" class="inline-flex items-center gap-1 text-xs font-medium hover:opacity-80 transition-opacity duration-150 group">
+          <span class="niruddha-link">niruddha.ai</span>
+          <span class="text-amber-700 dark:text-amber-300 group-hover:translate-x-0.5 transition-transform duration-150">→</span>
         </a>
       </div>
 
@@ -410,11 +452,11 @@
       </div>
 
       <!-- Demo Video (Studio Viewport Card) -->
-      <div class="pt-2">
+      <div class="demo-video-wrap pt-2">
         <div class="rounded-xl overflow-hidden border border-black/[0.08] dark:border-white/[0.08] bg-black">
           <div class="flex items-center justify-between px-3.5 py-2 border-b border-white/[0.08] bg-zinc-900/60 text-[11px] font-mono text-zinc-400">
             <span class="font-sans font-medium text-zinc-200">1-Minute Product Demo</span>
-            <a href="https://youtu.be/5iHrS6Th904" target="_blank" class="hover:text-zinc-200 transition-colors flex items-center gap-1 font-sans">
+            <a href="https://youtu.be/AEgmL75bS-s" target="_blank" class="hover:text-zinc-200 transition-colors flex items-center gap-1 font-sans">
               <span>Open on YouTube</span>
               <span>&nearr;</span>
             </a>
@@ -424,7 +466,7 @@
               id="demo-video-iframe"
               loading="lazy"
               class="w-full h-full"
-              src="https://www.youtube-nocookie.com/embed/5iHrS6Th904?rel=0"
+              src="https://www.youtube-nocookie.com/embed/AEgmL75bS-s?rel=0"
               title="Niruddha 1-Minute Product Demo"
               frameborder="0"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
